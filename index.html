@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PictoYo — Mi voz con pictogramas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">💬</span><div><h1>PictoYo</h1><small>Mi voz con pictogramas</small></div></div>
+    <button id="adultHold" class="adult-access" aria-label="Mantener presionado para entrar al modo adultos">⚙️ <span>Adultos</span></button>
+  </header>
+
+  <main class="app-shell">
+    <section class="welcome" id="welcome">
+      <h2>¿Qué querés decir? <span>🌈</span></h2>
+      <p>Tocá una opción o usá tu pulsador.</p>
+    </section>
+    <section class="message-strip" aria-live="polite">
+      <div class="message-label">MI MENSAJE</div><div id="messageText" class="message-text">Elegí lo que querés decir…</div>
+      <div class="message-actions"><button id="clearMessage" class="small-btn">🧹 Borrar</button><button id="speakMessage" class="speak-btn">🔊 Decir</button></div>
+    </section>
+    <div id="screen" class="screen" aria-live="polite"></div>
+    <footer class="bottom-controls">
+      <button id="backBtn" class="back-btn" hidden>⬅️ Atrás</button>
+      <div class="switch-box"><span id="switchStatus" class="switch-status">Switch apagado</span><button id="switchToggle" class="switch-toggle">🔘 Activar Switch</button><button id="switchSelect" class="switch-select" title="Activar opción enfocada (Espacio / Enter)">✓ Elegir</button></div>
+    </footer>
+  </main>
+
+  <dialog id="adultDialog" class="adult-dialog">
+    <div class="dialog-head"><div><h2>🧑‍🧑‍🧒 Configuración de adultos</h2><p>Personalizá PictoYo para el niño.</p></div><button id="closeAdult" class="close-btn">✕</button></div>
+    <div id="pinView" class="pin-view"><label for="adultPin">Ingresá el PIN de adultos</label><input id="adultPin" inputmode="numeric" type="password" maxlength="8" placeholder="PIN"><p class="hint">PIN inicial: 1234</p><button id="pinSubmit" class="primary">Entrar</button><p id="pinError" class="error"></p></div>
+    <div id="settingsView" hidden>
+      <div class="settings-grid">
+        <label>Velocidad de barrido Switch<select id="scanSpeed"><option value="1500">Lento (1,5 s)</option><option value="2200">Muy lento (2,2 s)</option><option value="900">Rápido (0,9 s)</option></select></label>
+        <label>Voz<select id="voiceSelect"><option value="">Voz predeterminada</option></select></label>
+        <label>Nuevo PIN de adultos<input id="newPin" inputmode="numeric" maxlength="8" placeholder="Dejar vacío para mantener"></label>
+      </div>
+      <div class="category-edit" id="categoryEdit"></div>
+      <div class="adult-actions"><button id="saveSettings" class="primary">💾 Guardar configuración</button><button id="resetSettings" class="secondary">Restaurar valores iniciales</button></div>
+      <p class="hint">Los ajustes se guardan localmente en este navegador.</p>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
