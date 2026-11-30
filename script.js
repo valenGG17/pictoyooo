@@ -1,3 +1,21 @@
+/* =====================================================================
+   PictoYo — Mi voz con pictogramas
+   Secciones:
+     1. Datos por defecto y constantes
+     2. Configuración (cargar / normalizar / guardar)
+     3. Utilidades
+     4. Pantalla del niño (inicio, categorías, voz, mensaje)
+     5. Barrido con Switch
+     6. Acceso de adultos (mantener presionado + PIN)
+     7. Editor de adultos (categorías, palabras, imágenes, orden)
+     8. Guardar / restaurar
+     9. Inicio
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. DATOS POR DEFECTO Y CONSTANTES
+   --------------------------------------------------------------------- */
 const STORAGE_KEY = 'pictoyoConfig';
 const DEFAULT_PIN = '1234';
 const DEFAULT_SPEED = 1500;
